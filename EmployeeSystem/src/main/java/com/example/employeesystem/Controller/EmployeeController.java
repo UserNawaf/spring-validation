@@ -42,7 +42,7 @@ public class EmployeeController {
 
     @PutMapping("/put/{index}")
 
-    public ResponseEntity<?> updateEmployee(@PathVariable int index, @RequestBody Employee employee, Errors errors) {
+    public ResponseEntity<?> updateEmployee(@PathVariable int index, @RequestBody  @Vaild Employee employee, Errors errors) {
         if (errors.hasErrors()) {
             String message = errors.getFieldError().getDefaultMessage();
             return ResponseEntity.status(400).body(message);
@@ -54,7 +54,7 @@ public class EmployeeController {
 
 
     @DeleteMapping("/delete/{id}")
-
+// remove object 
     public ResponseEntity<?> deleteEmployee(@PathVariable String id) {
         for (Employee employee : employees) {
             if (employee.getId().equals(id)) {
